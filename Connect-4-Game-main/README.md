@@ -1,6 +1,6 @@
-# Connect-4 AI
+# Connect 4 AI
 
-A console-based Connect 4 game written in Python, where you play against an AI opponent powered by the **Minimax** algorithm.
+A Connect 4 game written in Python, where you play against an AI opponent powered by the **Minimax** algorithm. It comes in two versions: a terminal version and a graphical version.
 
 ## Overview
 
@@ -8,11 +8,11 @@ Connect 4 is played on a 6×7 board. Players take turns dropping a piece into a 
 
 ## Features
 
-- Human vs AI gameplay in the terminal
+- Human vs AI gameplay (terminal version and graphical version)
 - Three difficulty levels (Easy, Medium, Hard)
 - Input validation (invalid or full columns are rejected)
 - Win and draw detection
-- No external libraries required
+- The terminal version needs no external libraries (the GUI version needs `pygame-ce`)
 
 ## How the AI Works
 
@@ -48,17 +48,13 @@ A higher depth makes the AI stronger but slower.
 
 **Requirements:** Python 3
 
-**Run the game:**
+### Terminal version
 
 ```bash
 python connect-4-game.py
 ```
 
-## How to Play
-
-1. Choose a difficulty level (1-3).
-2. On your turn, enter a column number from 0 to 6.
-3. You are `X` and the AI is `O`.
+Choose a difficulty level (1-3), then enter a column number from 0 to 6 on your turn. You are `X` and the AI is `O`.
 
 ```
   0 1 2 3 4 5 6
@@ -72,16 +68,19 @@ python connect-4-game.py
 ----------------
 ```
 
-## Project Structure
-
-```
-connect-4-game.py   # Game logic, Minimax AI, and main loop
-README.md           # Project documentation
-```
-
-## Run the GUI version
+### Graphical version
 
 ```bash
 pip install pygame-ce
 python connect4_gui.py
+```
+
+Pick a difficulty from the menu, then click a column to drop your piece. You are red and the AI is yellow.
+
+## Project Structure
+
+```
+connect-4-game.py   # Terminal version: game logic, Minimax AI, and main loop
+connect4_gui.py     # Graphical version (pygame): same game and AI with a window
+README.md           # Project documentation
 ```
