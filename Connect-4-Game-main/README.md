@@ -1,130 +1,31 @@
-````md
-# 🎮 Connect 4 Console Game (Python AI)
+# Connect 4 AI
 
-A **console-based Connect 4 game** written in **Python**, featuring a **human player vs an AI opponent** powered by the **Minimax algorithm** with heuristic evaluation.
+A console Connect 4 game in Python where a human plays against an AI opponent that uses the **Minimax** algorithm.
 
-The game runs entirely in the terminal and demonstrates classic **game AI concepts** such as:
-- Game state evaluation
-- Minimax decision-making
-- Depth-limited search
-- Heuristic scoring
 
----
 
-## 🧠 Features
+## How the AI works
+- **Minimax** looks several moves ahead, assuming the human plays the best possible move.
+- The search depth depends on the difficulty level you choose.
+- At the depth limit, a **heuristic** scores the board by looking at every group of 4 cells:
+  - 4 in a row: +100
+  - 3 in a row with an empty cell: +5
+  - 2 in a row with two empty cells: +2
+  - Opponent has 3 with an empty cell: -8 (encourages blocking)
+  - Each piece in the center column: +3
 
-- Standard **6×7 Connect 4 board**
-- Human vs AI gameplay
-- AI uses **Minimax algorithm** with configurable search depth
-- Heuristic-based scoring system (offense + defense)
-- Center-column prioritization (real Connect 4 strategy)
-- Console-friendly board rendering
-- Input validation & game-over detection
+## Our modifications
+- Fixed the draw case (the original crashed or hung when the board filled up).
+- Added three difficulty levels (Easy, Medium, Hard).
+- Tuned the defense weight from -4 to -8.
+- Cleaned and simplified the code.
 
----
-
-## 🛠️ Technologies Used
-
-- **Python 3**
-- Standard Library only:
-  - `random`
-  - `math`
-  - `copy`
-
-No external dependencies required.
-
----
-
-## ⚙️ Game Configuration
-
-You can easily tweak game behavior from the constants at the top of the file:
-
-```python
-ROW_COUNT = 6
-COLUMN_COUNT = 7
-
-PLAYER_PIECE = 'X'
-AI_PIECE = 'O'
-EMPTY = '-'
-
-SEARCH_DEPTH = 4
-````
-
-* Increasing `SEARCH_DEPTH` makes the AI stronger (but slower)
-* Board size and symbols are fully configurable
-
----
-
-## 🤖 AI Logic Overview
-
-### Minimax Algorithm
-
-* The AI simulates future moves up to a fixed depth
-* Assumes the human player always plays optimally
-* Chooses the move that **maximizes its minimum guaranteed score**
-
-### Heuristic Evaluation
-
-The board is scored based on:
-
-* Connecting 4 pieces (win)
-* 3-in-a-row with open space
-* 2-in-a-row setups
-* Blocking opponent threats
-* Center column control
-
----
-
-## ▶️ How to Run
-
-1. Make sure Python 3 is installed
-2. Save the file as `connect4.py`
-3. Run:
-
+## How to run
 ```bash
-python connect4.py
+python connect-4-game.py
 ```
+Choose a level (1-3), then enter a column number (0-6) on your turn.
+You are `X`, the AI is `O`.
 
----
-
-## 🎯 How to Play
-
-* You are **Player 1 (`X`)**
-* The AI is **Player 2 (`O`)**
-* On your turn, enter a column number:
-
-```text
-Player 1 Turn (Select Column 0-6):
-```
-
-* The board updates after every move
-* First player to connect **4 pieces** wins
-
----
-
-## 🖥️ Board Example
-
-```
-  0 1 2 3 4 5 6
-----------------
-| - - - - - - - |
-| - - - - - - - |
-| - - - - - - - |
-| - - - O - - - |
-| - - X X - - - |
-| X O O X - - - |
-----------------
-```
-
----
-
-## 📌 Project Purpose
-
-This project is ideal for:
-
-* Learning **game AI fundamentals**
-* Understanding **Minimax & heuristics**
-* Practicing **clean game logic design**
-* Demonstrating algorithmic thinking in Python
-
----
+## Credits
+Based on [abdelrahman470/Connect-4-Game](https://github.com/abdelrahman470/Connect-4-Game).
