@@ -1,4 +1,4 @@
-# Connect 4 AI
+# Connect-4 AI
 
 A console-based Connect 4 game written in Python, where you play against an AI opponent powered by the **Minimax** algorithm.
 
