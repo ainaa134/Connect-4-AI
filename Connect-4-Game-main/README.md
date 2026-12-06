@@ -78,3 +78,10 @@ python connect-4-game.py
 connect-4-game.py   # Game logic, Minimax AI, and main loop
 README.md           # Project documentation
 ```
+
+## Run the GUI version
+
+```bash
+pip install pygame-ce
+python connect4_gui.py
+```
